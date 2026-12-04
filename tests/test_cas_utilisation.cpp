@@ -7,11 +7,11 @@
 #include <stdexcept>
 #include <string>
 
-#include "Constante.h"
-#include "operateurs/Addition.h"
-#include "operateurs/Division.h"
-#include "operateurs/Multiplication.h"
-#include "operateurs/Soustraction.h"
+#include "../include/Constante.h"
+#include "../include/operateurs/Addition.h"
+#include "../include/operateurs/Division.h"
+#include "../include/operateurs/Multiplication.h"
+#include "../include/operateurs/Soustraction.h"
 
 using namespace std;
 

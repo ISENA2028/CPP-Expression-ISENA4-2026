@@ -1,4 +1,4 @@
-#include "operateurs/Multiplication.h"
+#include "../../include/operateurs/Multiplication.h"
 
 Multiplication::Multiplication(Expression *opg, Expression *opd) : OperateurBinaire(opg, opd)
 {

@@ -1,4 +1,4 @@
-#include "OperateurBinaire.h"
+#include "../include/OperateurBinaire.h"
 
 OperateurBinaire::OperateurBinaire(Expression *opg, Expression *opd)
 {

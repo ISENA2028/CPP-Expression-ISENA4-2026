@@ -1,7 +1,7 @@
 #ifndef MULTIPLICATION_H
 #define MULTIPLICATION_H
 
-#include "OperateurBinaire.h"
+#include "../OperateurBinaire.h"
 
 
 class Multiplication : public OperateurBinaire
