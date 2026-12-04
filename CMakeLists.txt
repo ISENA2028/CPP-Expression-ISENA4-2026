@@ -24,7 +24,8 @@ else()
 endif()
 
 # Programme de démonstration
-add_executable(Squelette src/main.cpp)
+add_executable(Squelette src/main.cpp
+    include/ExpressionManager.h)
 target_link_libraries(Squelette PRIVATE expression)
 
 # Tests des cas d'utilisation (lancer avec : ctest)
