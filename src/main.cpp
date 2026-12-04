@@ -2,11 +2,11 @@
 
 using namespace std;
 
-#include "operateurs/Addition.h"
-#include "Constante.h"
-#include "operateurs/Division.h"
-#include "operateurs/Multiplication.h"
-#include "operateurs/Soustraction.h"
+#include "../include/operateurs/Addition.h"
+#include "../include/Constante.h"
+#include "../include/operateurs/Division.h"
+#include "../include/operateurs/Multiplication.h"
+#include "../include/operateurs/Soustraction.h"
 
 int main(void)
 {
