@@ -1,25 +1,34 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(Squelette LANGUAGES CXX)
-
-set(CMAKE_AUTOUIC ON)
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTORCC ON)
+project(ProjetExpression LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Core)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core)
-
-add_executable(Squelette
-  main.cpp
-  Addition.cpp Addition.h Constante.cpp Constante.h Division.cpp Division.h Expression.cpp Expression.h Multiplication.cpp Multiplication.h OperateurBinaire.cpp OperateurBinaire.h Soustraction.cpp Soustraction.h
+# Bibliothèque : toutes les classes du modèle Expression
+add_library(expression STATIC
+    src/Expression.cpp
+    src/Constante.cpp
+    src/OperateurBinaire.cpp
+    src/operateurs/Addition.cpp
+    src/operateurs/Soustraction.cpp
+    src/operateurs/Multiplication.cpp
+    src/operateurs/Division.cpp
 )
-target_link_libraries(Squelette PRIVATE Qt${QT_VERSION_MAJOR}::Core)
+target_include_directories(expression PUBLIC include)
 
-include(GNUInstallDirs)
-install(TARGETS Squelette
-    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-)
+if(MSVC)
+    target_compile_options(expression PRIVATE /W4)
+else()
+    target_compile_options(expression PRIVATE -Wall -Wextra)
+endif()
+
+# Programme de démonstration
+add_executable(Squelette src/main.cpp)
+target_link_libraries(Squelette PRIVATE expression)
+
+# Tests des cas d'utilisation (lancer avec : ctest)
+enable_testing()
+add_executable(tests_expression tests/test_cas_utilisation.cpp)
+target_link_libraries(tests_expression PRIVATE expression)
+add_test(NAME cas_utilisation COMMAND tests_expression)
