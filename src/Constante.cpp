@@ -1,4 +1,4 @@
-#include "Constante.h"
+#include "../include/Constante.h"
 
 Constante::Constante(float valeur)
 {

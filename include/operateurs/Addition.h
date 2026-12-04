@@ -1,7 +1,7 @@
 #ifndef ADDITION_H
 #define ADDITION_H
 
-#include "OperateurBinaire.h"
+#include "../OperateurBinaire.h"
 
 
 class Addition : public OperateurBinaire

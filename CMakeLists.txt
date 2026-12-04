@@ -7,13 +7,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Bibliothèque : toutes les classes du modèle Expression
 add_library(expression STATIC
-    src/Expression.cpp
-    src/Constante.cpp
-    src/OperateurBinaire.cpp
-    src/operateurs/Addition.cpp
-    src/operateurs/Soustraction.cpp
-    src/operateurs/Multiplication.cpp
-    src/operateurs/Division.cpp
+    include/Expression.h               src/Expression.cpp
+    include/Constante.h                src/Constante.cpp
+    include/OperateurBinaire.h         src/OperateurBinaire.cpp
+    include/operateurs/Addition.h      src/operateurs/Addition.cpp
+    include/operateurs/Soustraction.h  src/operateurs/Soustraction.cpp
+    include/operateurs/Multiplication.h src/operateurs/Multiplication.cpp
+    include/operateurs/Division.h      src/operateurs/Division.cpp
 )
 target_include_directories(expression PUBLIC include)
 
@@ -24,7 +24,8 @@ else()
 endif()
 
 # Programme de démonstration
-add_executable(Squelette src/main.cpp)
+add_executable(Squelette src/main.cpp
+    include/ExpressionManager.h)
 target_link_libraries(Squelette PRIVATE expression)
 
 # Tests des cas d'utilisation (lancer avec : ctest)

@@ -1,7 +1,7 @@
 #ifndef DIVISION_H
 #define DIVISION_H
 
-#include "OperateurBinaire.h"
+#include "../OperateurBinaire.h"
 
 
 class Division : public OperateurBinaire

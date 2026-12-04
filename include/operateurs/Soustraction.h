@@ -1,7 +1,7 @@
 #ifndef SOUSTRACTION_H
 #define SOUSTRACTION_H
 
-#include "OperateurBinaire.h"
+#include "../OperateurBinaire.h"
 
 
 class Soustraction : public OperateurBinaire
